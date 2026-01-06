@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalRank Pro - Local SEO Rank Checker & Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📍</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-map-marker-alt"></i>
+                <h1>LocalRank Pro</h1>
+                <span class="version">v2.0</span>
+            </div>
+            <div class="header-controls">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Demo User</span>
+                </div>
+                <button class="btn btn-secondary" id="exportBtn">
+                    <i class="fas fa-file-export"></i> Export Data
+                </button>
+                <button class="btn btn-primary" id="demoBtn">
+                    <i class="fas fa-play-circle"></i> Demo Mode
+                </button>
+            </div>
+        </header>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-header">
+                    <i class="fas fa-search"></i>
+                    <h3>Local Rank Checker</h3>
+                    <span class="verified-badge">
+                        <i class="fas fa-check-circle"></i> Blue checked
+                    </span>
+                </div>
+                <p class="feature-description">
+                    Instantly see how your business ranks for important keywords across multiple locations using a geo-grid map. Visualize your local search performance in real-time.
+                </p>
+                <div class="feature-stats">
+                    <div class="stat">
+                        <span class="stat-value">24/7</span>
+                        <span class="stat-label">Monitoring</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">100+</span>
+                        <span class="stat-label">Locations</span>
+                    </div>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Local Rank Tracking</h3>
+                    <span class="verified-badge">
+                        <i class="fas fa-check-circle"></i> Blue checked
+                    </span>
+                </div>
+                <p class="feature-description">
+                    Continuously monitor your local map rankings every 3 days. Get notified when your rankings go up or down so you can act fast and stay ahead of competitors.
+                </p>
+                <div class="feature-stats">
+                    <div class="stat">
+                        <span class="stat-value">3-day</span>
+                        <span class="stat-label">Updates</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">95%</span>
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="input-panel">
+                <h2 class="panel-title">
+                    <i class="fas fa-sliders-h"></i> Rank Check Settings
+                </h2>
+                
+                <div class="form-group">
+                    <label for="businessName">
+                        <i class="fas fa-store"></i> Business Name
+                    </label>
+                    <input type="text" id="businessName" placeholder="Enter your business name" value="Prime Coffee Shop">
+                </div>
+                
+                <div class="form-group">
+                    <label for="businessType">
+                        <i class="fas fa-tag"></i> Business Type/Category
+                    </label>
+                    <select id="businessType">
+                        <option>Cafe & Coffee Shop</option>
+                        <option>Restaurant</option>
+                        <option>Retail Store</option>
+                        <option>Medical Service</option>
+                        <option>Automotive Service</option>
+                        <option>Professional Service</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-key"></i> Target Keywords
+                        <span class="hint">(Add up to 10 keywords)</span>
+                    </label>
+                    <div class="keywords-input">
+                        <input type="text" id="keywordInput" placeholder="Add a keyword (e.g., 'coffee near me')">
+                        <button id="addKeywordBtn" class="btn-small">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                    <div class="keyword-tags" id="keywordTags">
+                        <!-- Keywords will be added here -->
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-map-marker-alt"></i> Target Locations
+                    </label>
+                    <div class="location-options">
+                        <div class="location-input-group">
+                            <label for="useCurrentLocation" class="checkbox-label">
+                                <input type="checkbox" id="useCurrentLocation"> 
+                                <span>Use Current Location</span>
+                            </label>
+                            <div class="location-input-wrapper">
+                                <i class="fas fa-search-location"></i>
+                                <input type="text" id="centerLocation" placeholder="Or enter city/address" value="New York, NY">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="radius">
+                                <i class="fas fa-expand-alt"></i> Search Radius
+                            </label>
+                            <select id="radius">
+                                <option value="5">5 miles</option>
+                                <option value="10" selected>10 miles</option>
+                                <option value="15">15 miles</option>
+                                <option value="25">25 miles</option>
+                                <option value="50">50 miles</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="competitors">
+                        <i class="fas fa-users"></i> Competitors (Optional)
+                        <span class="hint">(One per line)</span>
+                    </label>
+                    <textarea id="competitors" placeholder="Enter competitor business names" rows="4">Starbucks
+Dunkin'
+Local Coffee House
+Cafe Express</textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn btn-secondary" id="clearBtn">
+                        <i class="fas fa-eraser"></i> Clear All
+                    </button>
+                    <button class="btn btn-primary" id="checkRanksBtn">
+                        <i class="fas fa-search"></i> Check Local Rankings
+                    </button>
+                </div>
+                
+                <div class="api-status">
+                    <i class="fas fa-circle status-active"></i>
+                    <span>Location API: Connected</span>
+                    <i class="fas fa-circle status-active"></i>
+                    <span>Rank Data: Live</span>
+                </div>
+            </div>
+            
+            <div class="map-panel">
+                <div class="map-header">
+                    <h2 class="panel-title">
+                        <i class="fas fa-map"></i> Geo-Grid Rank Map
+                    </h2>
+                    <div class="map-controls">
+                        <button class="btn-small" id="zoomInBtn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="btn-small" id="zoomOutBtn">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <button class="btn-small" id="resetViewBtn">
+                            <i class="fas fa-home"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="map"></div>
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <span class="legend-color rank-1"></span>
+                        <span>Rank #1</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color rank-2"></span>
+                        <span>Rank #2</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color rank-3"></span>
+                        <span>Rank #3</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color rank-other"></span>
+                        <span>Rank 4-10</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-panel">
+            <div class="results-header">
+                <h2 class="panel-title">
+                    <i class="fas fa-list-alt"></i> Ranking Results
+                </h2>
+                <div class="results-controls">
+                    <div class="refresh-info">
+                        <i class="fas fa-sync-alt"></i>
+                        <span>Next update: <span id="nextUpdate">2 days, 15 hours</span></span>
+                    </div>
+                    <div class="results-filter">
+                        <select id="filterResults">
+                            <option>All Keywords</option>
+                            <option>Top 3 Only</option>
+                            <option>Rank Improved</option>
+                            <option>Rank Declined</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>Keyword</th>
+                            <th>Location</th>
+                            <th>Your Rank</th>
+                            <th>Rank Change</th>
+                            <th>Top Competitor</th>
+                            <th>Search Volume</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                        <!-- Results will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="results-summary">
+                <div class="summary-item">
+                    <span class="summary-label">Average Rank</span>
+                    <span class="summary-value" id="avgRank">3.2</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Total Keywords</span>
+                    <span class="summary-value" id="totalKeywords">6</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Locations Tracked</span>
+                    <span class="summary-value" id="locationsTracked">8</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Improvements</span>
+                    <span class="summary-value positive" id="improvements">+3</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="tracking-controls">
+            <div class="tracking-info">
+                <h3><i class="fas fa-bell"></i> Local Rank Tracking</h3>
+                <p>Get notified when your rankings change. Never miss an important shift in your local search visibility.</p>
+            </div>
+            
+            <div class="notification-settings">
+                <div class="notification-option">
+                    <label for="emailNotifications">
+                        <i class="fas fa-envelope"></i> Email Notifications
+                    </label>
+                    <div class="switch">
+                        <input type="checkbox" id="emailNotifications" checked>
+                        <span class="slider"></span>
+                    </div>
+                </div>
+                
+                <div class="notification-option">
+                    <label for="smsNotifications">
+                        <i class="fas fa-sms"></i> SMS Alerts
+                    </label>
+                    <div class="switch">
+                        <input type="checkbox" id="smsNotifications">
+                        <span class="slider"></span>
+                    </div>
+                </div>
+                
+                <div class="notification-option">
+                    <label for="trackingFrequency">
+                        <i class="fas fa-clock"></i> Tracking Frequency
+                    </label>
+                    <select id="trackingFrequency">
+                        <option value="1">Every day</option>
+                        <option value="3" selected>Every 3 days</option>
+                        <option value="7">Every week</option>
+                        <option value="14">Every 2 weeks</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-primary" id="startTrackingBtn">
+                    <i class="fas fa-play"></i> Start Tracking
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>LocalRank Pro</h4>
+                    <p>Advanced local SEO rank tracking and monitoring</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>APIs Used</h4>
+                    <ul>
+                        <li>Google Maps API</li>
+                        <li>Geolocation API</li>
+                        <li>Local Search Data</li>
+                        <li>OpenStreetMap</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 LocalRank Pro. All rights reserved. | Rankings are simulated for demonstration purposes.</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-content">
+            <i class="fas fa-spinner fa-spin fa-3x"></i>
+            <h3>Checking Local Rankings...</h3>
+            <p>Scanning locations and analyzing search results</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
